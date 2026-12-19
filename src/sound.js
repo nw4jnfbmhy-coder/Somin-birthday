@@ -3,7 +3,38 @@ let ctx = null;
 let noiseBuf = null;
 
 // 사용자 클릭/터치 안에서 호출해야 브라우저가 소리를 허용함
+// iPhone/iPad 무음 모드에서도 소리가 나도록 오디오 세션을 '재생'으로 전환
+let sessionUnlocked = false;
+function unlockIosSession() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+  } catch {}
+  if (sessionUnlocked) return;
+  sessionUnlocked = true;
+  try {
+    // 아주 짧은 무음 WAV를 HTML 오디오로 재생 → 미디어 재생 세션으로 바뀜
+    const rate = 8000;
+    const n = 800;
+    const buf = new ArrayBuffer(44 + n);
+    const v = new DataView(buf);
+    const w = (o, str) => [...str].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVE"); w(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+    w(36, "data"); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    const el = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+    el.setAttribute("playsinline", "");
+    el.loop = true;
+    el.volume = 0.01;
+    el.play().catch(() => (sessionUnlocked = false));
+  } catch {
+    sessionUnlocked = false;
+  }
+}
+
 export function unlockAudio() {
+  unlockIosSession();
   try {
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -120,7 +151,7 @@ export function playTypeTick(ch) {
 
 // ---------- 배경음악 (Sakura — Beat by noma) ----------
 const BGM_URL = `${import.meta.env.BASE_URL}bgm/sakura.mp3`;
-const BGM_VOLUME = 0.16; // 은은하게
+const BGM_VOLUME = 0.2; // 은은하게
 let bgmGain = null;
 let bgmStarted = false;
 let bgmMuted = false;

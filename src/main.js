@@ -544,7 +544,8 @@ function reopenFinal() {
   }, 120);
 }
 
-document.addEventListener("pointerdown", unlockAudio, { capture: true, passive: true });
+// iOS Safari는 touchend/click에서만 소리 재생을 허용하므로 여러 이벤트에서 시도
+for (const ev of ["pointerdown", "touchend", "click", "keydown"]) document.addEventListener(ev, unlockAudio, { capture: true, passive: true });
 $("btn-sound").addEventListener("click", (e) => {
   e.stopPropagation();
   const muted = toggleBgm();
