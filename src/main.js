@@ -9,7 +9,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { buildCake, CAKE_TOP } from "./cake.js";
 import { LETTERS } from "./letters.js";
 import { LightParticles } from "./particles.js";
-import { unlockAudio as unlockSfx, playLetterOpen, playLetterClose, playTypeTick, startBgm, toggleBgm, playScare } from "./sound.js";
+import { unlockAudio as unlockSfx, playLetterOpen, playLetterClose, playTypeTick, startBgm, toggleBgm } from "./sound.js";
 
 function unlockAudio() {
   unlockSfx();
@@ -430,6 +430,8 @@ function prepareLetter(idx) {
   $("letter-no").textContent = `No. ${idx + 1}`;
   $("letter-text").textContent = "";
   $("letter-full").textContent = LETTERS[idx];
+  $("letter-sign").hidden = !isLarge;
+  $("letter-sign").classList.remove("show");
   $("letter-body").scrollTop = 0;
   $("letter-foot").classList.remove("show");
   $("btn-restart").hidden = !isLarge;
@@ -499,6 +501,7 @@ function typeLetter(text, large) {
 }
 
 function showLetterFoot(idx) {
+  if (idx === 6) $("letter-sign").classList.add("show");
   const remaining = candles.filter((c) => c.lit).length;
   const tip = $("letter-tip");
   if (idx === 6) tip.textContent = "";
@@ -560,30 +563,9 @@ $("letter-layer").addEventListener("click", (e) => {
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && state.letterOpen && $("letter-foot").classList.contains("show")) closeLetter();
 });
-// 마지막 버튼을 누르면 사진이 3초간 화면 전체에 나왔다가 사라진 뒤 동작
-const surprise = new Image();
-surprise.src = `${import.meta.env.BASE_URL}surprise.jpg`;
-surprise.alt = "";
-surprise.className = "surprise";
-surprise.hidden = true;
-document.body.appendChild(surprise);
-let surprising = false;
-function withSurprise(action) {
-  return () => {
-    if (surprising) return;
-    surprising = true;
-    surprise.hidden = false;
-    playScare();
-    setTimeout(() => {
-      surprise.hidden = true;
-      surprising = false;
-      action();
-    }, 3000);
-  };
-}
-$("btn-restart").addEventListener("click", withSurprise(restart));
-$("btn-restart-end").addEventListener("click", withSurprise(restart));
-$("btn-reread").addEventListener("click", withSurprise(reopenFinal));
+$("btn-restart").addEventListener("click", restart);
+$("btn-restart-end").addEventListener("click", restart);
+$("btn-reread").addEventListener("click", reopenFinal);
 
 // ---------- 마지막 연출 ----------
 function startFinale() {

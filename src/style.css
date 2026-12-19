@@ -540,16 +540,29 @@ body.reading .guide {
   opacity: 1;
 }
 
-.surprise {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
-  object-fit: cover;
-  z-index: 1000;
-  background: #000;
+/* 마지막 편지 서명 */
+.letter-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: #6b4a32;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 1s ease, transform 1s ease;
 }
-.surprise[hidden] {
+.letter-sign[hidden] {
   display: none;
+}
+.letter-sign.show {
+  opacity: 1;
+  transform: none;
+}
+.letter-sign span:first-child {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: #9a7a58;
 }
