@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c110c" />
+    <title>To. 소민 — Happy Birthday</title>
+    <meta name="claude:search" content="초 7개가 꽂힌 3D 초콜릿 생일 케이크 인터랙티브 페이지. 초를 하나씩 눌러 불을 끄면 불꽃이 빛 입자로 흩어져 편지가 나타난다. 따뜻한 코코아 배경과 아이보리 편지지. 생일 축하 카드, 생일 선물 웹사이트." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c6 9 9 15 9 21a9 9 0 0 1-18 0c0-6 3-12 9-21z' fill='%23f3a24c'/%3E%3Crect x='28' y='38' width='8' height='22' rx='2' fill='%23f3e6d3'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <canvas id="scene" aria-label="초 7개가 꽂힌 초콜릿 생일 케이크"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <header class="title">
+      <p class="overline">Happy Birthday · 12.19</p>
+      <h1>To. 소민</h1>
+    </header>
+
+    <button type="button" id="btn-sound" class="sound-btn" aria-label="배경음악 끄기/켜기" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /><path class="slash" d="M3 3l18 18" /></svg>
+    </button>
+
+    <div id="candle-tag" class="candle-tag" aria-hidden="true"><span>1</span></div>
+
+    <footer class="guide" id="guide">
+      <p id="guide-text">빛나는 초를 눌러 불을 꺼 줘</p>
+      <ol class="progress" id="progress" aria-label="꺼진 초">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li class="big"></li>
+      </ol>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="letter-layer" class="letter-layer" hidden>
+      <article id="letter" class="letter" role="dialog" aria-modal="true" aria-labelledby="letter-no">
+        <div class="letter-head">
+          <span id="letter-no" class="letter-no">No. 1</span>
+          <span class="letter-to">To. 소민</span>
+        </div>
+        <div class="letter-body" id="letter-body">
+          <p class="sr-only" id="letter-full"></p>
+          <p id="letter-text" class="letter-text" aria-hidden="true"></p>
+        </div>
+        <div class="letter-foot" id="letter-foot">
+          <span id="letter-tip" class="letter-tip"></span>
+          <div class="actions">
+            <button type="button" id="btn-restart" class="btn ghost" hidden>처음부터 다시</button>
+            <button type="button" id="btn-close" class="btn">편지 접기</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div id="end-controls" class="end-controls" hidden>
+      <button type="button" id="btn-reread" class="btn">마지막 편지 다시 보기</button>
+      <button type="button" id="btn-restart-end" class="btn ghost">처음부터 다시</button>
+    </div>
+
+    <noscript><p class="noscript">이 페이지는 JavaScript가 필요해요.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

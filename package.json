@@ -1,0 +1,23 @@
+{
+  "name": "somin-birthday",
+  "version": "1.0.0",
+  "description": "임소민 생일 축하 인터랙티브 웹사이트",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node tests/e2e.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/gowun-batang": "^5.3.1",
+    "@fontsource/gowun-dodum": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "private": true,
+  "type": "module"
+}
